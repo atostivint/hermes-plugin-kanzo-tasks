@@ -1,0 +1,44 @@
+name: kanzo-tasks
+version: "0.1.0"
+manifest_version: 2
+api_version: 1
+requires_hermes: ">=0.23.1"
+description: "Gated access to the user's Kanzo board: per-project read, create, comment, update and dispatch capabilities. No delete, no global driver."
+author: "atostivint"
+license: MIT
+tags: [kanzo, kanban, tasks, policy]
+provides_tools:
+  - kanzo_projects
+  - kanzo_list
+  - kanzo_get
+  - kanzo_create
+  - kanzo_comment
+  - kanzo_update
+  - kanzo_next
+  - kanzo_run
+config_schema:
+  projects:
+    type: list
+    default: []
+    label: "Enabled projects"
+    description: "Entries 'slug:read,create,comment,update,dispatch'. Empty = no project enabled. Capabilities: read, create, comment, update, dispatch."
+  default_project:
+    type: str
+    default: ""
+    label: "Default project"
+    description: "Slug used when a tool call omits project. Must also be in projects."
+  dispatch_projects:
+    type: list
+    default: []
+    label: "Dispatchable projects and model"
+    description: "Entries 'slug:model@provider'. A project absent from this list cannot be dispatched, whatever its capabilities."
+  dispatch_timeout:
+    type: int
+    default: 900
+    label: "Worker timeout (seconds)"
+    description: "Hard timeout for kanzo_run workers."
+  board_url:
+    type: str
+    default: ""
+    label: "Kanzo MCP URL"
+    description: "Full URL of your Kanzo MCP endpoint. No default: set it explicitly."
